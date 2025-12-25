@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>College Event Management</title>
+<link rel="stylesheet" href="sstyle.css">
+</head>
+<body>
+
+<div class="navbar">🎓 College Event Management</div>
+
+<div class="container">
+
+<h2>Available Events</h2>
+<div class="event-cards">
+    <div class="card tech">🚀 Tech Fest</div>
+    <div class="card cultural">🎭 Cultural Fest</div>
+    <div class="card ai">🤖 AI Workshop</div>
+</div>
+
+<h2>Event Registration</h2>
+
+<form onsubmit="return false;">
+<label>Name</label>
+<input type="text" id="name" placeholder="Enter name" required>
+
+<label>Register No</label>
+<input type="text" id="regno" placeholder="Enter register no" required>
+
+<label>Email</label>
+<input type="email" id="email" placeholder="Enter email" required>
+
+<label>Select Event</label>
+<select id="event" required>
+<option value="">-- Select --</option>
+<option>Tech Fest</option>
+<option>Cultural Fest</option>
+<option>AI Workshop</option>
+</select>
+
+<button onclick="register()">Register</button>
+
+<p id="status"></p>
+</form>
+
+</div>
+
+<script>
+function register(){
+    var name=document.getElementById("name").value;
+    var reg=document.getElementById("regno").value;
+    var email=document.getElementById("email").value;
+    var event=document.getElementById("event").value;
+
+    if(name=="" || reg=="" || email=="" || event==""){
+        document.getElementById("status").innerHTML="❌ Please fill all fields";
+        document.getElementById("status").style.color="red";
+    } else {
+        document.getElementById("status").innerHTML="🎉 Registration Successful!";
+        document.getElementById("status").style.color="green";
+    }
+}
+</script>
+
+</body>
+</html>
